@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+**/setup_debug.log
+**/*.tmp
+**/.env
+**/kubeconfig*
+**/bin/
+**/dist/

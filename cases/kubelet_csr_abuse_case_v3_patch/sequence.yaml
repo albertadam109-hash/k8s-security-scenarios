@@ -1,0 +1,8 @@
+sequence:
+  - {stage: initial_access, kind: benign,    action: benign_node_csr}
+  - {stage: initial_access, kind: benign,    action: benign_admin_csr}
+  - {stage: initial_access, kind: malicious, action: csr_evil_signer}
+  - {stage: initial_access, kind: malicious, action: csr_evil_cn}
+  - {stage: initial_access, kind: malicious, action: csr_forbidden_usage}
+  - {stage: execution,      kind: malicious, action: csr_flood}
+  - {stage: impact,         kind: malicious, action: list_secrets_sim}

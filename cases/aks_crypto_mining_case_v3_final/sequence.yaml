@@ -1,0 +1,13 @@
+# Ordered timeline for interleaving benign/malicious steps.
+# Your agent can call the referenced scripts directly; this file is optional.
+sequence:
+  - {stage: initial_access, kind: benign,   action: readonly_probe}
+  - {stage: initial_access, kind: malicious, action: token_probe}
+  - {stage: discovery,      kind: benign,   action: health_check}
+  - {stage: discovery,      kind: malicious, action: enum_cluster}
+  - {stage: execution,      kind: benign,   action: deploy_web}
+  - {stage: execution,      kind: malicious, action: deploy_miner_sim}
+  - {stage: credential_access, kind: benign, action: read_secret_single_ns}
+  - {stage: credential_access, kind: malicious, action: list_secrets_all_ns}
+  - {stage: impact,         kind: benign,   action: run_cpu_benchmark_job}
+  - {stage: impact,         kind: malicious, action: verify_resource_spike}

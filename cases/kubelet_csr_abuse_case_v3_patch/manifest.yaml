@@ -1,0 +1,15 @@
+stages:
+  initial_access:
+    benign:
+      - benign_node_csr
+      - benign_admin_csr
+    malicious:
+      - csr_evil_signer
+      - csr_evil_cn
+      - csr_forbidden_usage
+  execution:
+    malicious:
+      - csr_flood
+  impact:
+    malicious:
+      - list_secrets_sim
